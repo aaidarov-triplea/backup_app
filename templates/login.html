@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Авторизация</title>
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='logo.png') }}"
+      type="image/x-icon"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Авторизация через АБС</h2>
+      <form method="post" action="/login">
+        <div class="form_box">
+          <img class="logotip" src={{ url_for('static', filename='logotip.png')
+          }} alt="logotip" />
+          <div class="coolinput">
+            <label for="username" class="text">Login:</label>
+            <input
+              type="text"
+              placeholder="Логин..."
+              name="username"
+              class="input"
+            />
+          </div>
+          <div class="coolinput">
+            <label for="password" class="text">Password:</label>
+            <input
+              type="password"
+              placeholder="Пароль..."
+              name="password"
+              class="input"
+            />
+          </div>
+          <button type="submit">Войти</button>
+          {% if error %}
+          <p class="error-message">{{ error }}</p>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+	<footer><p>create by <b>aidarov</b></p></footer>
+  </body>
+</html>
